@@ -1,0 +1,366 @@
+/* ============================= */
+/* DESIGN TOKENS */
+/* ============================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --success: #16a34a;
+
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --bg-new:#dfe9ff;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --border-light: #e2e8f0;
+
+  --shadow-soft: 0 10px 30px rgba(2, 6, 23, 0.06);
+  --shadow-hover: 0 15px 40px rgba(2, 6, 23, 0.12);
+
+  --radius-lg: 16px;
+}
+
+/* ============================= */
+/* BASE */
+/* ============================= */
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none !important;
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: none !important;
+}
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar-premium {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  padding: 0.8rem 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.premium-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff !important;
+}
+
+.premium-nav-link {
+  color: #e2e8f0 !important;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 8px;
+  transition: 0.25s ease;
+}
+
+.premium-nav-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.08);
+}
+
+.premium-user-icon {
+  color: #e2e8f0 !important;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  padding: 0.4rem 0.6rem !important;
+}
+
+.premium-user-icon:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Hamburger */
+.premium-toggler {
+  border-radius: 8px;
+}
+.premium-toggler:focus{
+    border-radius: none;
+    box-shadow: none;
+}
+
+.navbar-premium .navbar-toggler-icon {
+  background-image: none;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  position: relative;
+}
+
+.navbar-premium .navbar-toggler-icon::before,
+.navbar-premium .navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  left: 0;
+}
+
+.navbar-premium .navbar-toggler-icon::before { top: -7px; }
+.navbar-premium .navbar-toggler-icon::after { top: 7px; }
+
+/* =========================================================
+   CARD SYSTEM (ONLY ONE)
+========================================================= */
+
+.premium-card {
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  transition: 0.3s ease;
+  border: none;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.premium-card-header {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #fff;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.premium-title {
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  font-size: 1.15rem;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+/* Base input style (input, select, textarea) */
+.premium-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  border-radius: 10px !important;
+  border: 1px solid var(--border-light) !important;
+  padding: 0.6rem 0.9rem !important;
+  font-size: 0.95rem;
+  background: #f8fafc;
+  transition: 0.25s ease;
+  width: 100%;
+}
+
+/* Focus state */
+.premium-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+  background: #fff;
+  outline: none;
+}
+
+/* ---------- SELECT DROPDOWN SUPPORT ---------- */
+select.premium-input {
+  padding-right: 2.2rem !important;
+  cursor: pointer;
+
+  /* Custom arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 8 9 11 12 8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* Hover polish */
+select.premium-input:hover {
+  background-color: #f1f5f9;
+}
+/* =========================================================
+   BUTTONS (ISOLATED FROM BOOTSTRAP)
+========================================================= */
+
+.premium-btn-success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 1rem !important;
+  font-weight: 500;
+  color: #fff !important;
+  transition: 0.25s ease;
+}
+
+.premium-btn-success:hover {
+  box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
+}
+.premium-btn-primary {
+  background: linear-gradient(135deg, #229fc5, #1630a3);
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 1rem !important;
+  font-weight: 500;
+  color: #fff !important;
+  transition: 0.25s ease;
+}
+
+.premium-btn-primary:hover {
+  box-shadow: 0 10px 20px rgba(22, 55, 163, 0.25);
+}
+.premium-btn-warning {
+  background: linear-gradient(135deg, #fffb00, #aeb10f);
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 1rem !important;
+  font-weight: 500;
+  color: #000000 !important;
+  transition: 0.25s ease;
+}
+
+.premium-btn-warning:hover {
+  box-shadow: 0 10px 20px rgba(203, 218, 1, 0.25);
+}
+.premium-btn-danger {
+  background: linear-gradient(135deg, #ff0000, #961010);
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 1rem !important;
+  font-weight: 500;
+  color: #ffffff !important;
+  transition: 0.25s ease;
+}
+
+.premium-btn-danger:hover {
+  box-shadow: 0 10px 20px rgba(150, 20, 20, 0.25);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.card-premium {
+  padding: 1.5rem;
+}
+
+.table-premium {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-premium thead {
+  background: #f1f5f9;
+}
+
+.table-premium th {
+  padding: 1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.table-premium td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+}
+
+.table-premium tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer-premium {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 2rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-premium a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-premium a:hover {
+  color: #fff;
+}
+.premium-card img{
+    border-radius: 15px;
+    margin: 1.5rem;
+}
+.premium-detail-list{
+    padding: 1.5rem;
+}
+/* booklist */
+/* Book grid cards */
+.premium-section{
+    background-color: var(--bg-new);
+    padding: 1rem;
+    margin-top: 10px;
+    border-radius: 15px;
+}
+.premium-book-card {
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.premium-book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.premium-book-image {
+  width: 185px;
+  object-fit: contain;
+}
+
+.premium-card-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+  margin-left: 30px;
+}
+
+.premium-meta {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 6px;
+  margin-left: 30px;
+}
+
+.premium-price {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 30px;
+}
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .card-premium {
+    padding: 1rem;
+  }
+
+  .table-premium th,
+  .table-premium td {
+    padding: 0.7rem;
+    font-size: 0.85rem;
+  }
+}
